@@ -54,26 +54,4 @@ namespace StudentPortalWeb
 }
 
 
-//"ttp://localhost:5291 hin appSettings.json
-//B1 : The app compiles successfully without errors but the registration will not take effect
-//B2 : The error happened on the first request
-//B3 : 1
-//C : 1 student
-//Unable to resolve service for type 'StudentPortalWeb.Models.StudentPortalContext' while attempting to activate 'StudentPortalWeb.Controllers.HomeController'
-//it started successfully but the page load failed with an error
-// yes predication is right
-//D : The app started successfully without errors
-//The page loaded successfully 
-//NO error messages appeared at all.
-//This looks like everything works fine But this is actually a problem
-//Bad news , DbContext is not thread safe and should never be used as a Singleton in a web application When you register DbContext as Singleton the same instance is shared across ALL requests
-//E : Stamp A: 9d4211f0 | Stamp B: f2c9625e , Stamp A: 82a12966 | Stamp B: 12a67730
-//No, because lifetime is transient
-//Yes, because lifetime is transient
-//Their lifetime is Scoped, Yes, it matched, Yes, it changed on every refresh, the opposite from mine
-// 6 Starts , Because each file is a separate HTTP request
-// /css/site.css, /lib/bootstrap/dist/js/bootstrap.bundle.min.js, /StudentPortalWeb.styles.css, /lib/jquery/dist/jquery.min.js, /js/site.js, /lib/bootstrap/dist/css/bootstrap.min.css
-// UseStaticFiles() handles all static files first and sends the response before the middleware sees them, only the main HTML request reaches the middleware
-//because the same StudentPortal class can now work with different databases, connection strings and environments
-//Because the application would silently fail for one user in production and the error would be hard to diagnose 
-//EF Core would not know which migration history to trust.
+
